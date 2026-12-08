@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JACO TIME — Hashamatli Qo'l Soatlari Do'koni</title>
+  <meta name="description" content="JACO TIME — JACO brendi va 240+ noyob qo'l soatlari kolleksiyasi, tezkor taqqoslash va mustaqil ovozli JACO Voice AI maslahatchisi." />
+
+  <!-- Horological Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= TOP ANNOUNCEMENT BAR ================= -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-dot"></span>
+        <span data-i18n="ribbonPromo">JACO15 promo-kodi bilan barcha soatlarga 15% chegirma • O'zbekiston bo'ylab bepul yetkazib berish</span>
+      </div>
+      <div class="ribbon-right">
+        <span class="horology-clock" title="Geneva &amp; Tashkent">
+          <span class="clock-label">TASHKENT</span>
+          <span id="liveClockTashkent" class="tabular-nums">--:--:--</span>
+          <span class="clock-sep">|</span>
+          <span class="clock-label">GENEVA</span>
+          <span id="liveClockGeneva" class="tabular-nums">--:--:--</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY GLASS HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brandHomeBtn">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="18" cy="18" r="12.5" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <path d="M18 9V18L24 21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="logo-text-wrap">
+          <span class="logo-title">JACO TIME</span>
+          <span class="logo-sub" data-i18n="logoSub">HOROLOGICAL MAISON</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#heroSection" class="nav-link active" data-i18n="navHome">Bosh sahifa</a>
+        <a href="#catalogSection" class="nav-link" id="navJacoBtn" data-i18n="navJaco">JACO Kolleksiyasi</a>
+        <a href="#catalogSection" class="nav-link" id="navAllBtn" data-i18n="navCatalog">Katalog (240+)</a>
+        <button type="button" class="nav-link nav-btn" id="navOrdersBtn" data-i18n="navOrders">Buyurtmalar</button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Mavzuni almashtirish" title="Light / Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- JACO Voice AI Button -->
+        <button type="button" class="ai-header-btn" id="openAiHeaderBtn">
+          <span class="ai-pulse-dot"></span>
+          <span data-i18n="headerAiBtn">JACO Voice AI</span>
+        </button>
+
+        <!-- Compare Button -->
+        <button type="button" class="icon-btn badge-btn" id="openCompareHeaderBtn" title="Solishtirish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          <span class="count-badge" id="compareCountBadge">0</span>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button type="button" class="icon-btn badge-btn" id="openWishlistBtn" title="Sevimlilar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="count-badge" id="wishlistCountBadge">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button type="button" class="cart-header-btn" id="openCartBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span data-i18n="cartBtn">Savatcha</span>
+          <span class="cart-pill-count tabular-nums" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN SPA CONTAINER ================= -->
+  <main id="top">
+    <!-- ========== HERO: JACO FLAGSHIP SHOWCASE ========== -->
+    <section class="hero-section" id="heroSection">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span data-i18n="heroEyebrow">JACO MANUFACTURE • 2026 KOLLEKSIYASI</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">
+            Vaqtning Mutlaq Aniqligi va Sokit Hashamati
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Shveytsariya kalibri va mualliflik dizayniga ega <strong>JACO</strong> flagman modellari hamda 240 dan ortiq saralangan qo'l soatlari. O'zingizga mos soatni mustaqil ovozli <strong>JACO AI</strong> bilan birga tanlang.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalogSection" class="btn btn-primary" id="heroExploreJacoBtn" data-i18n="heroCtaJaco">
+              JACO Kolleksiyasini Ko'rish
+            </a>
+            <button type="button" class="btn btn-glass" id="heroStartVoiceAiBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="btn-icon">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              <span data-i18n="heroCtaAi">JACO AI bilan Gaplashish</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num tabular-nums" id="heroTotalWatches">240+</span>
+              <span class="stat-label" data-i18n="statModels">Noyob modellar</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num tabular-nums">120+</span>
+              <span class="stat-label" data-i18n="statJaco">JACO flagmanlari</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num tabular-nums">5 Yil</span>
+              <span class="stat-label" data-i18n="statWarranty">Rasmiy kafolat</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-num tabular-nums">JACO15</span>
+              <span class="stat-label" data-i18n="statPromo">15% chegirma kodi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" id="heroShowcase">
+          <!-- Populated dynamically with featured JACO flagship watches -->
+        </div>
+      </div>
+
+      <!-- JACO Sub-lines Quick Navigation Strip -->
+      <div class="container">
+        <div class="jaco-lines-strip" id="jacoLinesStrip" aria-label="JACO series quick filter">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CATALOG WORKSPACE (SIDEBAR + 4-COLUMN GRID) ========== -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container catalog-layout">
+        <!-- LEFT STICKY SIDEBAR FILTERS -->
+        <aside class="filters-sidebar" aria-label="Filtrlar paneli">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title" data-i18n="filtersTitle">Filtrlar</h2>
+            <button type="button" class="reset-filters-btn" id="resetFiltersBtn" data-i18n="resetFilters">Tozalash</button>
+          </div>
+
+          <!-- Live Search -->
+          <div class="filter-group">
+            <label for="searchInput" class="filter-label" data-i18n="filterSearch">Qidiruv (nom, model, kalibr)</label>
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="search-icon">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="searchInput" class="filter-input" placeholder="Masalan: JACO Chrono, Titan..." autocomplete="off" />
+              <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Tozalash">&times;</button>
+            </div>
+          </div>
+
+          <!-- Brand / Line (JACO First) -->
+          <div class="filter-group">
+            <label for="brandSelect" class="filter-label" data-i18n="filterBrand">Brend / Liniya</label>
+            <select id="brandSelect" class="filter-select">
+              <!-- Populated by JS with JACO first -->
+            </select>
+          </div>
+
+          <!-- Watch Type / Category -->
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterCategory">Soat turi</span>
+            <div class="filter-pills" id="categoryFilterList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterGender">Kimga mo'ljallangan</span>
+            <div class="segmented-control" id="genderFilterGroup">
+              <button type="button" class="seg-btn active" data-gender="all" data-i18n="genderAll">Barchasi</button>
+              <button type="button" class="seg-btn" data-gender="Erkaklar" data-i18n="genderMen">Erkaklar</button>
+              <button type="button" class="seg-btn" data-gender="Ayollar" data-i18n="genderWomen">Ayollar</button>
+              <button type="button" class="seg-btn" data-gender="Uniseks" data-i18n="genderUnisex">Uniseks</button>
+            </div>
+          </div>
+
+          <!-- Material -->
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterMaterial">Korpus / Tasma materiali</span>
+            <div class="filter-pills" id="materialFilterList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Movement -->
+          <div class="filter-group">
+            <label for="movementSelect" class="filter-label" data-i18n="filterMovement">Mexanizm turi</label>
+            <select id="movementSelect" class="filter-select">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <!-- Price Range -->
+          <div class="filter-group">
+            <div class="price-label-row">
+              <span class="filter-label" data-i18n="filterPrice">Narx oralig'i (USD)</span>
+              <span class="price-readout tabular-nums" id="priceRangeReadout">$120 – $12,000</span>
+            </div>
+            <div class="price-inputs-row">
+              <input type="number" id="minPriceInput" class="filter-input price-num" min="0" max="15000" value="0" placeholder="Min $" />
+              <span class="price-dash">—</span>
+              <input type="number" id="maxPriceInput" class="filter-input price-num" min="0" max="15000" value="12500" placeholder="Max $" />
+            </div>
+            <input type="range" id="maxPriceSlider" class="range-slider" min="150" max="12500" step="50" value="12500" />
+            <div class="budget-quick-pills">
+              <button type="button" class="quick-budget-btn" data-min="0" data-max="500">&le; $500</button>
+              <button type="button" class="quick-budget-btn" data-min="500" data-max="1500">$500–$1,500</button>
+              <button type="button" class="quick-budget-btn" data-min="1500" data-max="12500">$1,500+</button>
+            </div>
+          </div>
+
+          <!-- Sidebar Voice AI Promo Card -->
+          <div class="sidebar-ai-card">
+            <div class="sidebar-ai-badge">JACO VOICE AI</div>
+            <h3 data-i18n="sidebarAiTitle">Qaysi soatni tanlashni bilmayapsizmi?</h3>
+            <p data-i18n="sidebarAiDesc">Mustaqil AI maslahatchi bilan ovozli gaplashing — u didingiz va byudjetingizga mos modellarni topib beradi.</p>
+            <button type="button" class="btn btn-primary btn-sm full-width" id="sidebarAiBtn" data-i18n="sidebarAiBtn">
+              Ovozli suhbatni boshlash
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT 4-COLUMN SHOWCASE -->
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <div class="catalog-heading-wrap">
+              <span class="collection-kicker" id="collectionKicker">JACO MANUFACTURE PRIORITY</span>
+              <h2 class="catalog-heading" id="catalogHeading" data-i18n="jacoMainHeading">JACO — Asosiy kolleksiya</h2>
+              <p class="results-meta tabular-nums" id="resultsMeta">240 ta soatdan 1–24 ko'rsatilmoqda</p>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="sort-wrap">
+                <label for="sortSelect" class="sort-label" data-i18n="sortLabel">Saralash:</label>
+                <select id="sortSelect" class="filter-select sort-select">
+                  <option value="jaco-priority" data-i18n="sortJaco">JACO tavsiyasi</option>
+                  <option value="price-asc" data-i18n="sortCheap">Eng arzon</option>
+                  <option value="price-desc" data-i18n="sortExpensive">Eng qimmat</option>
+                  <option value="newest" data-i18n="sortNewest">Yangilar</option>
+                  <option value="rating" data-i18n="sortRating">Yuqori reyting</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filters Chips -->
+          <div class="active-filters-bar" id="activeFiltersBar"></div>
+
+          <!-- 4-Column Product Grid -->
+          <div class="watches-grid" id="watchesGrid" aria-live="polite">
+            <!-- Populated by JS (24 watches per page, 4 columns) -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">⌚</div>
+            <h3 data-i18n="emptyTitle">Mos soatlar topilmadi</h3>
+            <p data-i18n="emptyDesc">Filtr parametrlarini o'zgartiring yoki barcha soatlarni ko'rish uchun filtrlarni tozalang.</p>
+            <button type="button" class="btn btn-primary" id="emptyResetBtn" data-i18n="resetFilters">Filtrlarni tozalash</button>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pagination-bar" id="paginationBar" aria-label="Sahifalash"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FLOATING COMPARE BAR ================= -->
+  <div class="floating-compare-bar hidden" id="floatingCompareBar">
+    <div class="compare-bar-info">
+      <strong data-i18n="compareTitle">Solishtirish ro'yxati</strong>
+      <span id="compareBarNames" class="compare-bar-names"></span>
+    </div>
+    <div class="compare-bar-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn" data-i18n="clearBtn">Tozalash</button>
+      <button type="button" class="btn btn-primary btn-sm" id="openCompareBarBtn" data-i18n="compareNow">Solishtirish (0/3)</button>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING JACO VOICE AI LAUNCHER ================= -->
+  <button type="button" class="ai-floating-fab" id="aiFloatingFab" aria-label="JACO Voice AI">
+    <span class="fab-ring"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="fab-mic-icon">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+    </svg>
+    <span class="fab-label">JACO AI</span>
+  </button>
+
+  <!-- ================= QUICK VIEW MODAL ================= -->
+  <div class="modal-backdrop hidden" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card quick-view-card">
+      <button type="button" class="modal-close-btn" data-close-modal="quickViewModal" aria-label="Yopish">&times;</button>
+      <div class="qv-grid" id="quickViewBody">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMPARE MODAL ================= -->
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true">
+    <div class="modal-card compare-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">HOROLOGICAL BENCHMARK</span>
+          <h2 class="modal-title" data-i18n="compareModalTitle">Soatlarni yonma-yon solishtirish</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="compareModal" aria-label="Yopish">&times;</button>
+      </div>
+      <div class="compare-table-wrap" id="compareModalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WISHLIST MODAL ================= -->
+  <div class="modal-backdrop hidden" id="wishlistModal" role="dialog" aria-modal="true">
+    <div class="modal-card wishlist-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">PERSONAL CURATION</span>
+          <h2 class="modal-title" data-i18n="wishlistTitle">Sevimli soatlar</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="wishlistModal" aria-label="Yopish">&times;</button>
+      </div>
+      <div class="wishlist-body" id="wishlistModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= ORDER HISTORY MODAL ================= -->
+  <div class="modal-backdrop hidden" id="ordersModal" role="dialog" aria-modal="true">
+    <div class="modal-card orders-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">ATELIER ARCHIVE</span>
+          <h2 class="modal-title" data-i18n="ordersTitle">Buyurtmalar tarixi</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="ordersModal" aria-label="Yopish">&times;</button>
+      </div>
+      <div class="orders-body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-card checkout-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">JACO CONCIERGE CHECKOUT</span>
+          <h2 class="modal-title" data-i18n="checkoutTitle">Buyurtmani rasmiylashtirish</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="checkoutModal" aria-label="Yopish">&times;</button>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="checkout-grid">
+          <div class="checkout-fields">
+            <div class="form-row">
+              <label for="coName" data-i18n="coNameLabel">Ism va familiya *</label>
+              <input type="text" id="coName" required placeholder="Azizbek Karimov" />
+            </div>
+            <div class="form-row">
+              <label for="coPhone" data-i18n="coPhoneLabel">Telefon raqami *</label>
+              <input type="tel" id="coPhone" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="form-row">
+              <label for="coCity" data-i18n="coCityLabel">Shahar / Manzil *</label>
+              <input type="text" id="coCity" required placeholder="Toshkent, Amir Temur shoh ko'chasi 108" />
+            </div>
+            <div class="form-row">
+              <label for="coPayment" data-i18n="coPayLabel">To'lov usuli</label>
+              <select id="coPayment">
+                <option value="card">Uzcard / Humo / Visa (Online)</option>
+                <option value="cash">Yetkazib berilganda naqd / karta</option>
+                <option value="installment">0% Muddatli to'lov (6 oy)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="coNote" data-i18n="coNoteLabel">Izoh (ixtiyoriy)</label>
+              <textarea id="coNote" rows="2" placeholder="Sovg'a qutisi va tabrik xati kerak..."></textarea>
+            </div>
+          </div>
+          <div class="checkout-summary" id="checkoutSummaryBox">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="checkout-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="checkoutModal" data-i18n="cancelBtn">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary" data-i18n="confirmOrderBtn">Buyurtmani tasdiqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-backdrop hidden" id="cartDrawerBackdrop">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Savatcha">
+      <div class="drawer-header">
+        <div>
+          <span class="modal-kicker">YOUR SELECTION</span>
+          <h2 class="drawer-title" data-i18n="cartTitle">Savatcha</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCartBtn" aria-label="Yopish">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="promo-box">
+          <label for="promoCodeInput" class="promo-label" data-i18n="promoLabel">Promo-kod (masalan: JACO15)</label>
+          <div class="promo-input-row">
+            <input type="text" id="promoCodeInput" placeholder="JACO15" />
+            <button type="button" class="btn btn-glass btn-sm" id="applyPromoBtn" data-i18n="applyBtn">Qo'llash</button>
+          </div>
+          <p class="promo-status" id="promoStatusMsg"></p>
+        </div>
+
+        <div class="cart-totals">
+          <div class="total-line">
+            <span data-i18n="subtotalLabel">Jami:</span>
+            <span class="tabular-nums" id="cartSubtotal">$0</span>
+          </div>
+          <div class="total-line discount-line hidden" id="cartDiscountRow">
+            <span>Promo (JACO15 -15%):</span>
+            <span class="tabular-nums" id="cartDiscountVal">-$0</span>
+          </div>
+          <div class="total-line final-line">
+            <span data-i18n="finalTotalLabel">To'lov summasi:</span>
+            <span class="tabular-nums" id="cartFinalTotal">$0</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary full-width" id="proceedCheckoutBtn" data-i18n="checkoutBtn">
+          Buyurtmani rasmiylashtirish
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= JACO VOICE AI STUDIO PANEL ================= -->
+  <div class="ai-studio-backdrop hidden" id="aiStudioBackdrop">
+    <section class="ai-studio-panel" id="aiStudioPanel" role="dialog" aria-modal="true" aria-label="JACO Voice AI">
+      <!-- AI Header -->
+      <div class="ai-header">
+        <div class="ai-identity">
+          <div class="ai-orb" id="aiVoiceOrb">
+            <div class="orb-core"></div>
+            <div class="orb-wave wave-1"></div>
+            <div class="orb-wave wave-2"></div>
+          </div>
+          <div>
+            <div class="ai-title-row">
+              <h2 class="ai-title">JACO VOICE AI</h2>
+              <span class="ai-badge" data-i18n="aiBadge">Mustaqil AI Maslahatchi</span>
+            </div>
+            <p class="ai-status-text" id="aiStatusText">Tayyor — gaplashing yoki yozing</p>
+          </div>
+        </div>
+
+        <div class="ai-header-controls">
+          <button type="button" class="ai-ctrl-btn" id="aiVoiceToggleBtn" title="Ovozni yoqish / o'chirish">
+            <span id="aiVoiceIcon">🔊</span>
+          </button>
+          <button type="button" class="ai-ctrl-btn" id="aiExpandBtn" title="Jonli suhbat oynasini kengaytirish">⛶</button>
+          <button type="button" class="ai-ctrl-btn" id="aiSettingsToggleBtn" title="AI Sozlamalari (API / Ovoz)">⚙</button>
+          <button type="button" class="ai-ctrl-btn" id="aiResetChatBtn" title="Suhbatni qayta boshlash">↺</button>
+          <button type="button" class="ai-ctrl-btn ai-close-btn" id="aiCloseBtn" title="Yopish">&times;</button>
+        </div>
+      </div>
+
+      <!-- Autonomous Continuous Voice Bar -->
+      <div class="ai-voice-stage">
+        <div class="voice-stage-left">
+          <button type="button" class="btn-voice-auto" id="aiStartAutoVoiceBtn">
+            <span class="mic-dot"></span>
+            <span id="aiAutoVoiceLabel" data-i18n="startAutoVoice">Gaplashishni boshlash</span>
+          </button>
+          <button type="button" class="btn-voice-stop hidden" id="aiStopAutoVoiceBtn" data-i18n="stopAutoVoice">
+            To'xtatish
+          </button>
+        </div>
+        <div class="voice-visualizer" id="aiWaveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="voice-stage-right">
+          <select id="aiSpeechLangSelect" class="ai-mini-select" title="Nutq tili">
+            <option value="uz-UZ">O'zbekcha (UZ)</option>
+            <option value="ru-RU">Русский (RU)</option>
+            <option value="en-US">English (EN)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Persistent User Memory Bar -->
+      <div class="ai-memory-bar" id="aiMemoryBar">
+        <span class="memory-label" data-i18n="aiMemoryLabel">AI Xotirasi:</span>
+        <div class="memory-chips" id="aiMemoryChips">
+          <span class="mem-empty">Hali afzalliklar aniqlanmagan</span>
+        </div>
+        <button type="button" class="mem-clear-btn" id="aiClearMemoryBtn" title="Xotirani tozalash">&times;</button>
+      </div>
+
+      <!-- Optional AI Settings Drawer (API key & Speech Voice/Rate) -->
+      <div class="ai-settings-drawer hidden" id="aiSettingsDrawer">
+        <div class="ai-settings-grid">
+          <div>
+            <label for="aiSpeechVoiceSelect">Ovoz (SpeechSynthesis)</label>
+            <select id="aiSpeechVoiceSelect" class="filter-select"></select>
+          </div>
+          <div>
+            <label for="aiSpeechRateInput">Gapirish tezligi: <span id="aiSpeechRateVal">1.0x</span></label>
+            <input type="range" id="aiSpeechRateInput" min="0.75" max="1.35" step="0.05" value="1.0" class="range-slider" />
+          </div>
+          <div>
+            <label for="aiApiKeyInput">Ixtiyoriy LLM API Kaliti (OpenAI / Groq / Gemini-compatible)</label>
+            <input type="password" id="aiApiKeyInput" class="filter-input" placeholder="Kalitsiz ham ichki kuchli AI to'liq ishlaydi..." />
+          </div>
+          <div>
+            <label for="aiApiEndpointInput">API Endpoint (ixtiyoriy)</label>
+            <input type="text" id="aiApiEndpointInput" class="filter-input" value="https://api.openai.com/v1/chat/completions" />
+          </div>
+        </div>
+        <div class="ai-settings-actions">
+          <small>Eslatma: Tashqi API kalitisiz ham JACO ichki aqlli muloqot dvigateli 240+ soat bo'yicha to'liq ishlaydi.</small>
+          <button type="button" class="btn btn-primary btn-sm" id="saveAiSettingsBtn">Saqlash</button>
+        </div>
+      </div>
+
+      <!-- Chat Conversation Feed -->
+      <div class="ai-messages" id="aiMessages">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Quick Prompt Suggestions -->
+      <div class="ai-quick-prompts" id="aiQuickPrompts">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Chat Input Bar -->
+      <form class="ai-input-bar" id="aiChatForm">
+        <button type="button" class="ai-mic-btn" id="aiSingleMicBtn" title="Ovoz bilan aytish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+          </svg>
+        </button>
+        <input type="text" id="aiTextInput" class="ai-text-input" placeholder="Byudjet, uslub yoki sovg'a haqida yozing yoxud mikrofonga gapiring..." autocomplete="off" />
+        <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Yuborish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-title">JACO TIME</div>
+        <p data-i18n="footerDesc">Horological Luxury &amp; Precision. JACO brendi va dunyo soatsozligining eng sara 240+ modeli bir makonda.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Tashkent Showroom: Amir Temur 108</span>
+        <span>•</span>
+        <span>Promo: <strong>JACO15</strong> (-15%)</span>
+        <span>•</span>
+        <span>&copy; 2026 JACO TIME</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= TOAST NOTIFICATIONS ================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
